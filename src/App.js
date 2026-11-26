@@ -19,6 +19,8 @@ const stats = [
   { label: 'Business domains', value: '9' },
 ];
 
+// OLD: replaced with the real projects from github.com/mdnaim346 and one standard cover per project (public/projects/*.svg)
+/*
 const fallbackProjects = [
   {
     id: 'online-training-academy',
@@ -91,6 +93,261 @@ const fallbackProjects = [
     impact: 'Shortened first response time for common queries',
     stack: ['Python', 'NLP', 'REST APIs', 'Odoo'],
     role: 'Conversation flow, integration, admin controls',
+  },
+];
+*/
+
+const fallbackProjects = [
+  {
+    id: "akboria-erp",
+    title: "Akboria ERP",
+    category: "ERP",
+    desc: "Odoo 19 ERP for a multi-company food manufacturing and distribution group (bread, biscuit, sweets, flour): batch planning with capacity check, two-stage production with lot traceability, quality control, packaging bill of materials, material requisition, yield and cost variance, and REST APIs for the sales and delivery mobile apps.",
+    image: "/projects/akboria-erp.svg",
+    impact: "290+ commits and 25 merged pull requests since August 2026",
+    stack: [
+      "Odoo 19",
+      "Python",
+      "OWL JS",
+      "PostgreSQL",
+      "REST API",
+      "Playwright"
+    ],
+    role: "Manufacturing module, sales and delivery APIs, multi-company access rules, automated tests"
+  },
+  {
+    id: "smart-manufacturing-control",
+    title: "Smart Manufacturing Control",
+    category: "Apps",
+    desc: "Flutter mobile app (Android, iOS, web) for the factory floor on top of an Odoo 19 manufacturing backend: demand, batch plans with capacity check, semi product orders, manufacturing and work orders, stock by lot, material requisition and quality control decisions.",
+    image: "/projects/smart-manufacturing-control.svg",
+    impact: "Managers plan and run production from the phone",
+    stack: [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Odoo 19",
+      "Python",
+      "PostgreSQL"
+    ],
+    role: "App architecture, Odoo web API integration, unit, widget and end-to-end tests"
+  },
+  {
+    id: "online-training-academy",
+    title: "Online Training Academy",
+    category: "ERP",
+    desc: "Complete Odoo training academy module with courses, trainers, public enrollment, approval workflows, attendance, certificates, portal pages, payments, Stripe Checkout, reports, dashboards, and email automation.",
+    image: "/projects/online-training-academy.svg",
+    impact: "End-to-end academy workflow from enrollment to certificate",
+    stack: [
+      "Odoo",
+      "Python",
+      "XML",
+      "Portal",
+      "Stripe",
+      "QWeb"
+    ],
+    role: "Module architecture, backend models, website portal, payment flow, reports, and dashboard logic",
+    repo: "https://github.com/mdnaim346/Online-Training-Academy"
+  },
+  {
+    id: "smart-inventory",
+    title: "AI-Powered Smart Inventory",
+    category: "Automation",
+    desc: "Odoo inventory add-on that flags low stock, creates restock purchase orders from the preferred vendor on a schedule, stores predicted demand, shortage and risk level per product, and shows it on an OWL dashboard.",
+    image: "/projects/smart-inventory.svg",
+    impact: "Restock purchase orders created automatically below threshold",
+    stack: [
+      "Odoo",
+      "Python",
+      "OWL JS",
+      "Purchase",
+      "Cron"
+    ],
+    role: "Stock rules, procurement automation, AI insight hook, dashboard",
+    repo: "https://github.com/mdnaim346/Smart-Inventory-System"
+  },
+  {
+    id: "smart-erp-automation",
+    title: "Smart ERP Automation",
+    category: "Automation",
+    desc: "Odoo 17 module for safe scheduled automation rules: creates (and optionally posts) invoices from confirmed sale orders and creates RFQs (Requests for Quotation) for low-stock products, with duplicate prevention, vendor checks and an execution log per run.",
+    image: "/projects/smart-erp-automation.svg",
+    impact: "Every rule run logged with success and failure counts",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "Sale",
+      "Purchase",
+      "Cron"
+    ],
+    role: "Rule engine, invoice and RFQ automation, security groups, logs",
+    repo: "https://github.com/mdnaim346/Smart_ERP_Automation"
+  },
+  {
+    id: "enterprise-security-auth",
+    title: "Enterprise Security Authentication",
+    category: "Security",
+    desc: "Odoo 17 security app adding OTP (One-Time Password) login, failed login tracking, active session tracking, an audit log, email alerts and a security test console for administrators.",
+    image: "/projects/enterprise-security-auth.svg",
+    impact: "Login attempts, sessions and admin actions in one audit trail",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "QWeb",
+      "SCSS",
+      "Mail"
+    ],
+    role: "Authentication flow, session and audit models, configuration, test wizard",
+    repo: "https://github.com/mdnaim346/Enterprise-Security-Authentication"
+  },
+  {
+    id: "sale-approval",
+    title: "Sale Order Approval Workflow",
+    category: "ERP",
+    desc: "Two-level approval for Odoo sale orders: orders above a configurable amount go to a manager, then a director, before they can be confirmed. Rejections need a reason and are recorded with who and when.",
+    image: "/projects/sale-approval.svg",
+    impact: "Large orders cannot be confirmed without approval",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "XML",
+      "Sale",
+      "Mail"
+    ],
+    role: "Approval states, security groups, settings, reject wizard",
+    repo: "https://github.com/mdnaim346/Sale_Order_Approval"
+  },
+  {
+    id: "copilot-agent",
+    title: "AI Copilot Agent",
+    category: "AI",
+    desc: "Business assistant inside Odoo: the chat screen sends the question to a FastAPI service that detects the intent, then Odoo answers from live data such as customer, product, invoice, quotation and sales counts.",
+    image: "/projects/copilot-agent.svg",
+    impact: "Plain-language answers from live ERP data",
+    stack: [
+      "Python",
+      "FastAPI",
+      "Odoo",
+      "REST API"
+    ],
+    role: "Agent service, intent detection, Odoo integration",
+    repo: "https://github.com/mdnaim346/Copilot-Agents"
+  },
+  {
+    id: "ai-chatbot-ollama",
+    title: "Local AI Chatbot",
+    category: "AI",
+    desc: "ChatGPT-style web chat that runs fully on a local machine: a FastAPI backend talks to the Mistral model through Ollama, with a simple browser chat interface.",
+    image: "/projects/ai-chatbot-ollama.svg",
+    impact: "Runs offline with no API cost",
+    stack: [
+      "Python",
+      "FastAPI",
+      "Ollama",
+      "Mistral",
+      "HTML"
+    ],
+    role: "Backend API, model integration, chat interface",
+    repo: "https://github.com/mdnaim346/AI-ChatBot-ollama-mistral-"
+  },
+  {
+    id: "mini-messenger",
+    title: "Real-time Mini Messenger",
+    category: "Apps",
+    desc: "WhatsApp-style messenger for Odoo 17 with one-to-one and group conversations. New messages are pushed through the Odoo bus, so the OWL chat screen updates without a page refresh.",
+    image: "/projects/mini-messenger.svg",
+    impact: "Messages appear instantly for every member",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "OWL JS",
+      "Bus",
+      "CSS"
+    ],
+    role: "Conversation models, real-time bus channel, OWL interface",
+    repo: "https://github.com/mdnaim346/Mini-Messenger-App"
+  },
+  {
+    id: "retail-demo-store",
+    title: "Retail Demo Store",
+    category: "ERP",
+    desc: "Odoo 17 module that installs a full retail Point of Sale demo: 6 categories, 29 products with EAN-13 barcodes, prices and costs, opening stock, a ready POS with cash and card payment, and sample customers.",
+    image: "/projects/retail-demo-store.svg",
+    impact: "A working retail POS right after install",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "Point of Sale",
+      "XML"
+    ],
+    role: "Demo data, post-install hook, product images, tests",
+    repo: "https://github.com/mdnaim346/Advanced_Retail_Store"
+  },
+  {
+    id: "odoo-technical-assessment",
+    title: "Odoo Technical Assessment",
+    category: "ERP",
+    desc: "Three Odoo 17 modules: automatic payment reconciliation that matches a posted entry to its sale order invoices, a Change Password option in the user menu, and an employee letter wizard that prints appointment, joining, promotion and resignation letters as PDF.",
+    image: "/projects/odoo-technical-assessment.svg",
+    impact: "Partial payments, multiple invoices and refunds reconciled",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "Accounting",
+      "QWeb",
+      "HR"
+    ],
+    role: "All three modules, design notes and test steps",
+    repo: "https://github.com/mdnaim346/technical-assessment"
+  },
+  {
+    id: "school-management",
+    title: "School Management App",
+    category: "ERP",
+    desc: "Odoo 17 school system for student and teacher records, classes and subjects, with attendance, exams and fees planned as next steps.",
+    image: "/projects/school-management.svg",
+    impact: "Student and teacher records in one place",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "XML",
+      "PostgreSQL"
+    ],
+    role: "Models, views, access rights",
+    repo: "https://github.com/mdnaim346/SchoolManagement--ODOO-"
+  },
+  {
+    id: "vegetable-house",
+    title: "Vegetable House",
+    category: "Apps",
+    desc: "Odoo module for a vegetable shop with its own OWL login screen, an admin dashboard and vegetable products linked to sale orders.",
+    image: "/projects/vegetable-house.svg",
+    impact: "Custom OWL screens on top of Odoo sales",
+    stack: [
+      "Odoo",
+      "Python",
+      "OWL JS",
+      "CSS",
+      "Sale"
+    ],
+    role: "Models, OWL components, sale integration",
+    repo: "https://github.com/mdnaim346/VegetableHouse"
+  },
+  {
+    id: "odoo-task-manager",
+    title: "Odoo Task Manager",
+    category: "Apps",
+    desc: "Simple Odoo 17 app for users to record, track and close their daily tasks.",
+    image: "/projects/odoo-task-manager.svg",
+    impact: "Daily tasks tracked inside Odoo",
+    stack: [
+      "Odoo 17",
+      "Python",
+      "XML"
+    ],
+    role: "Model, views, access rights",
+    repo: "https://github.com/mdnaim346/Odoo_Task_Manager"
   },
 ];
 

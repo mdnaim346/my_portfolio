@@ -104,7 +104,7 @@ Each project should look like this:
   "title": "Sale Order Approval Workflow",
   "category": "ERP",
   "desc": "Multi-level approval flows for Odoo sales teams with automated notifications and audit-ready status tracking.",
-  "image": "/project1.jpg",
+  "image": "/projects/sale-approval.svg",
   "impact": "Reduced approval delays by 42%",
   "stack": ["Odoo", "Python", "PostgreSQL", "XML", "JavaScript"],
   "role": "Architecture, module development, testing, deployment"
@@ -118,6 +118,7 @@ Important fields:
 - `category`: used for filtering and visual theme
 - `desc`: short project description
 - `impact`: business result or project value
+- `image`: cover image path; every project uses one standard 1600x900 cover in `public/projects/<id>.svg`
 - `stack`: technologies used
 - `role`: what you did in the project
 
