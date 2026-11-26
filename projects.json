@@ -5,6 +5,7 @@
     "category": "ERP",
     "desc": "Odoo 19 ERP for a multi-company food manufacturing and distribution group (bread, biscuit, sweets, flour): batch planning with capacity check, two-stage production with lot traceability, quality control, packaging bill of materials, material requisition, yield and cost variance, and REST APIs for the sales and delivery mobile apps.",
     "image": "/projects/akboria-erp.svg",
+    "featured": true,
     "impact": "290+ commits and 25 merged pull requests since August 2026",
     "stack": [
       "Odoo 19",

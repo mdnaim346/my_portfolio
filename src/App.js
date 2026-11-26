@@ -104,6 +104,7 @@ const fallbackProjects = [
     category: "ERP",
     desc: "Odoo 19 ERP for a multi-company food manufacturing and distribution group (bread, biscuit, sweets, flour): batch planning with capacity check, two-stage production with lot traceability, quality control, packaging bill of materials, material requisition, yield and cost variance, and REST APIs for the sales and delivery mobile apps.",
     image: "/projects/akboria-erp.svg",
+    featured: true,
     impact: "290+ commits and 25 merged pull requests since August 2026",
     stack: [
       "Odoo 19",
@@ -413,21 +414,27 @@ function normalizeProject(project, index) {
   };
 }
 
-function ProjectImage({ project, compact = false }) {
-  return (
-    <div className={`project-image${compact ? ' compact' : ''}`}>
-      <img src={project.image} alt={`${project.title} project screenshot`} loading={compact ? 'lazy' : 'eager'} />
-      <span>{project.category}</span>
-    </div>
-  );
-}
+// OLD: large cover image used by the old project cards and case study panel
+// function ProjectImage({ project, compact = false }) {
+//   return (
+//     <div className={`project-image${compact ? ' compact' : ''}`}>
+//       <img src={project.image} alt={`${project.title} project screenshot`} loading={compact ? 'lazy' : 'eager'} />
+//       <span>{project.category}</span>
+//     </div>
+//   );
+// }
 
 function App() {
   const [projects, setProjects] = useState(fallbackProjects);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [selectedProjectId, setSelectedProjectId] = useState(fallbackProjects[0].id);
+  // OLD: one case study panel was always open below the project list
+  // const [selectedProjectId, setSelectedProjectId] = useState(fallbackProjects[0].id);
+  const [openProjectId, setOpenProjectId] = useState(null);
   const [sourceLabel, setSourceLabel] = useState('Curated portfolio');
-  const projectDetailsRef = useRef(null);
+  // OLD: panel scroll target, replaced by the case study dialog
+  // const projectDetailsRef = useRef(null);
+  const closeButtonRef = useRef(null);
+  const lastTriggerRef = useRef(null);
   const [contact, setContact] = useState({
     name: '',
     email: '',
@@ -455,7 +462,7 @@ function App() {
 
         const normalizedProjects = data.map(normalizeProject);
         setProjects(normalizedProjects);
-        setSelectedProjectId(normalizedProjects[0].id);
+        // OLD: setSelectedProjectId(normalizedProjects[0].id);
         setSourceLabel('Live project API');
       })
       .catch(() => {
@@ -478,17 +485,74 @@ function App() {
     return projects.filter((project) => project.category === activeCategory);
   }, [activeCategory, projects]);
 
-  const selectedProject = useMemo(() => {
-    const fromFiltered = filteredProjects.find((project) => project.id === selectedProjectId);
-    return fromFiltered || filteredProjects[0] || projects[0];
-  }, [filteredProjects, projects, selectedProjectId]);
+  // OLD: selected project for the always-open case study panel
+  // const selectedProject = useMemo(() => {
+  //   const fromFiltered = filteredProjects.find((project) => project.id === selectedProjectId);
+  //   return fromFiltered || filteredProjects[0] || projects[0];
+  // }, [filteredProjects, projects, selectedProjectId]);
+  //
+  // const handleProjectSelect = (projectId) => {
+  //   setSelectedProjectId(projectId);
+  //   window.requestAnimationFrame(() => {
+  //     projectDetailsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  //   });
+  // };
 
-  const handleProjectSelect = (projectId) => {
-    setSelectedProjectId(projectId);
-    window.requestAnimationFrame(() => {
-      projectDetailsRef.current?.scrollIntoView({ behavior: 'auto', block: 'start' });
+  const categoryCounts = useMemo(() => {
+    const counts = { All: projects.length };
+    projects.forEach((project) => {
+      counts[project.category] = (counts[project.category] || 0) + 1;
     });
+    return counts;
+  }, [projects]);
+
+  const featuredProject = useMemo(
+    () => filteredProjects.find((project) => project.featured),
+    [filteredProjects]
+  );
+
+  const gridProjects = useMemo(
+    () => filteredProjects.filter((project) => project !== featuredProject),
+    [filteredProjects, featuredProject]
+  );
+
+  const openProject = useMemo(
+    () => projects.find((project) => project.id === openProjectId) || null,
+    [projects, openProjectId]
+  );
+
+  const openCaseStudy = (projectId, trigger) => {
+    lastTriggerRef.current = trigger || null;
+    setOpenProjectId(projectId);
   };
+
+  const closeCaseStudy = () => {
+    setOpenProjectId(null);
+    window.requestAnimationFrame(() => lastTriggerRef.current?.focus());
+  };
+
+  useEffect(() => {
+    if (!openProjectId) {
+      return undefined;
+    }
+
+    const handleKey = (event) => {
+      if (event.key === 'Escape') {
+        setOpenProjectId(null);
+        window.requestAnimationFrame(() => lastTriggerRef.current?.focus());
+      }
+    };
+    const previousOverflow = document.body.style.overflow;
+
+    document.addEventListener('keydown', handleKey);
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [openProjectId]);
 
   const mailSubject = encodeURIComponent(`Portfolio inquiry from ${contact.name || 'a new client'}`);
   const mailBody = encodeURIComponent(
@@ -667,6 +731,7 @@ function App() {
           </div>
         </section>
 
+        {/* OLD: zigzag cards with large images and an always-open case study panel
         <section className="section-band work-section" id="work" aria-labelledby="work-title">
           <div className="section-heading split-heading">
             <div>
@@ -764,6 +829,180 @@ function App() {
             </AnimatePresence>
           </div>
         </section>
+        */}
+        <section className="section-band work-section" id="work" aria-labelledby="work-title">
+          <div className="section-heading pf-head">
+            <div>
+              <p className="eyebrow">Selected work</p>
+              <h2 id="work-title">Case studies across ERP, automation, AI, and product systems.</h2>
+              <p className="pf-sub">
+                {projects.length} projects: Odoo modules, REST APIs, AI services, and apps. Open a card for the full
+                case study.
+              </p>
+            </div>
+            <div className="pf-filters" role="tablist" aria-label="Project filters">
+              {categories.map((category) => (
+                <button
+                  className={category === activeCategory ? 'pf-filter is-active' : 'pf-filter'}
+                  key={category}
+                  type="button"
+                  role="tab"
+                  aria-selected={category === activeCategory}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {category}
+                  <span className="pf-count">{categoryCounts[category] || 0}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {featuredProject && (
+            <article className="pf-featured" aria-labelledby={`pf-title-${featuredProject.id}`}>
+              <img className="pf-featured-img" src={featuredProject.image} alt="" width="1600" height="900" />
+              <div className="pf-featured-body">
+                <div className="pf-meta">
+                  <span className="pf-badge">Current work</span>
+                  <span className={`pf-cat pf-cat-${featuredProject.category.toLowerCase()}`}>
+                    {featuredProject.category}
+                  </span>
+                </div>
+                <h3 id={`pf-title-${featuredProject.id}`}>{featuredProject.title}</h3>
+                <p className="pf-desc pf-desc-full">{featuredProject.desc}</p>
+                <p className="pf-impact">{featuredProject.impact}</p>
+                <ul className="pf-tags" aria-label="Tech stack">
+                  {featuredProject.stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="pf-actions">
+                  <button
+                    className="pf-btn"
+                    type="button"
+                    onClick={(event) => openCaseStudy(featuredProject.id, event.currentTarget)}
+                  >
+                    View case study
+                  </button>
+                  {featuredProject.repo ? (
+                    <a className="pf-link" href={featuredProject.repo} target="_blank" rel="noreferrer">
+                      GitHub &#8599;
+                    </a>
+                  ) : (
+                    <span className="pf-private">Private client repository</span>
+                  )}
+                </div>
+              </div>
+            </article>
+          )}
+
+          <div className="pf-grid">
+            {gridProjects.map((project) => (
+              <article className="pf-card" key={project.id} aria-labelledby={`pf-title-${project.id}`}>
+                <div className="pf-card-head">
+                  <img className="pf-thumb" src={project.image} alt="" loading="lazy" width="1600" height="900" />
+                  <div>
+                    <span className={`pf-cat pf-cat-${project.category.toLowerCase()}`}>{project.category}</span>
+                    <h3 id={`pf-title-${project.id}`}>{project.title}</h3>
+                  </div>
+                </div>
+                <p className="pf-desc">{project.desc}</p>
+                <p className="pf-impact">{project.impact}</p>
+                <ul className="pf-tags" aria-label="Tech stack">
+                  {project.stack.slice(0, 4).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                  {project.stack.length > 4 && <li>+{project.stack.length - 4}</li>}
+                </ul>
+                <div className="pf-actions">
+                  <button
+                    className="pf-link"
+                    type="button"
+                    onClick={(event) => openCaseStudy(project.id, event.currentTarget)}
+                  >
+                    Case study &#8594;
+                  </button>
+                  {project.repo ? (
+                    <a className="pf-link pf-link-muted" href={project.repo} target="_blank" rel="noreferrer">
+                      GitHub &#8599;
+                    </a>
+                  ) : (
+                    <span className="pf-private">Private repository</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <AnimatePresence>
+          {openProject && (
+            <motion.div
+              className="pf-overlay"
+              key="case-study"
+              onClick={closeCaseStudy}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.16 }}
+            >
+              <motion.div
+                className="pf-modal"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="pf-modal-title"
+                onClick={(event) => event.stopPropagation()}
+                initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.98 }}
+                transition={{ duration: 0.18 }}
+              >
+                <button
+                  className="pf-close"
+                  type="button"
+                  ref={closeButtonRef}
+                  onClick={closeCaseStudy}
+                  aria-label="Close case study"
+                >
+                  &#215;
+                </button>
+                <div className="pf-modal-head">
+                  <img className="pf-modal-img" src={openProject.image} alt="" width="1600" height="900" />
+                  <div>
+                    <span className={`pf-cat pf-cat-${openProject.category.toLowerCase()}`}>
+                      {openProject.category}
+                    </span>
+                    <h3 id="pf-modal-title">{openProject.title}</h3>
+                  </div>
+                </div>
+                <p className="pf-modal-desc">{openProject.desc}</p>
+                <dl className="pf-facts">
+                  <div>
+                    <dt>Impact</dt>
+                    <dd>{openProject.impact}</dd>
+                  </div>
+                  <div>
+                    <dt>My role</dt>
+                    <dd>{openProject.role}</dd>
+                  </div>
+                </dl>
+                <ul className="pf-tags" aria-label="Tech stack">
+                  {openProject.stack.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="pf-actions">
+                  {openProject.repo ? (
+                    <a className="pf-btn" href={openProject.repo} target="_blank" rel="noreferrer">
+                      View repository &#8599;
+                    </a>
+                  ) : (
+                    <span className="pf-private">Private client repository</span>
+                  )}
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <section className="section-band skill-section" aria-labelledby="skills-title">
           <div className="section-heading">
