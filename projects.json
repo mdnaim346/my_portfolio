@@ -3,19 +3,19 @@
     "id": "akboria-erp",
     "title": "Akboria ERP",
     "category": "ERP",
-    "desc": "Odoo 19 ERP for a multi-company food manufacturing and distribution group (bread, biscuit, sweets, flour): batch planning with capacity check, two-stage production with lot traceability, quality control, packaging bill of materials, material requisition, yield and cost variance, and REST APIs for the sales and delivery mobile apps.",
+    "desc": "Production Odoo 19 ERP at Betopia Group, focused on sales and manufacturing: multi-step production through sequential stages and work centers, parallel manufacturing orders split and linked from one sales order, real-time stage tracking with planned vs. produced quantity and scrap, automated material reservation and consumption, and full traceability from customer order to finished product.",
     "image": "/projects/akboria-erp.svg",
     "featured": true,
     "impact": "290+ commits and 25 merged pull requests since August 2026",
     "stack": [
       "Odoo 19",
-      "Python",
+      "Python ORM",
       "OWL JS",
-      "PostgreSQL",
-      "REST API",
-      "Playwright"
+      "QWeb",
+      "XML Views",
+      "PostgreSQL"
     ],
-    "role": "Manufacturing module, sales and delivery APIs, multi-company access rules, automated tests"
+    "role": "Sales and manufacturing modules, multi-step production flows, production reports and dashboards for planners and managers"
   },
   {
     "id": "smart-manufacturing-control",
@@ -38,16 +38,16 @@
     "id": "online-training-academy",
     "title": "Online Training Academy",
     "category": "ERP",
-    "desc": "Complete Odoo training academy module with courses, trainers, public enrollment, approval workflows, attendance, certificates, portal pages, payments, Stripe Checkout, reports, dashboards, and email automation.",
+    "desc": "Odoo 17 training management platform: courses, trainers, students, enrollment, attendance, payments with Stripe Checkout, certificates, website and student portal. Includes approval workflows, scheduled reminders, QWeb PDF receipts and certificates, an OWL KPI dashboard, and REST APIs with API key authentication.",
     "image": "/projects/online-training-academy.svg",
     "impact": "End-to-end academy workflow from enrollment to certificate",
     "stack": [
-      "Odoo",
-      "Python",
-      "XML",
-      "Portal",
-      "Stripe",
-      "QWeb"
+      "Odoo 17",
+      "Python ORM",
+      "OWL JS",
+      "QWeb",
+      "REST API",
+      "Stripe"
     ],
     "role": "Module architecture, backend models, website portal, payment flow, reports, and dashboard logic",
     "repo": "https://github.com/mdnaim346/Online-Training-Academy"
@@ -56,15 +56,15 @@
     "id": "smart-inventory",
     "title": "AI-Powered Smart Inventory",
     "category": "Automation",
-    "desc": "Odoo inventory add-on that flags low stock, creates restock purchase orders from the preferred vendor on a schedule, stores predicted demand, shortage and risk level per product, and shows it on an OWL dashboard.",
+    "desc": "Odoo 17 inventory module that monitors stock, detects low stock early, creates restock purchase orders from the preferred vendor automatically, and shows predicted demand and risk on a real-time OWL dashboard.",
     "image": "/projects/smart-inventory.svg",
     "impact": "Restock purchase orders created automatically below threshold",
     "stack": [
-      "Odoo",
-      "Python",
+      "Odoo 17",
+      "Python ORM",
       "OWL JS",
-      "Purchase",
-      "Cron"
+      "QWeb",
+      "PostgreSQL"
     ],
     "role": "Stock rules, procurement automation, AI insight hook, dashboard",
     "repo": "https://github.com/mdnaim346/Smart-Inventory-System"

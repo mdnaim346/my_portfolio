@@ -2,21 +2,42 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import './App.css';
 
+// OLD: profile and stats before the CV update
+// const profile = {
+//   name: 'Naim Reza',
+//   role: 'Odoo Full Stack Developer',
+//   headline: 'I design ERP systems that make complex operations feel clear, fast, and measurable.',
+//   location: 'Dhaka, Bangladesh',
+//   email: 'naimreza3333@gmail.com',
+//   github: 'https://github.com/mdnaim346',
+//   linkedin: 'https://www.linkedin.com/in/naim-reza66/',
+// };
+//
+// const stats = [
+//   { label: 'ERP modules shipped', value: '24+' },
+//   { label: 'Workflow time saved', value: '42%' },
+//   { label: 'Core stack depth', value: '7 yrs' },
+//   { label: 'Business domains', value: '9' },
+// ];
+
 const profile = {
   name: 'Naim Reza',
-  role: 'Odoo Full Stack Developer',
-  headline: 'I design ERP systems that make complex operations feel clear, fast, and measurable.',
+  role: 'Odoo Developer · Python Backend Engineer',
+  headline:
+    'I build ERP systems, workflow automation, REST APIs, and real-time apps with Odoo, Python, OWL JS, and PostgreSQL.',
   location: 'Dhaka, Bangladesh',
-  email: 'naimreza3333@gmail.com',
+  email: 'mdnaimreza66@gmail.com',
+  phone: '+8801823767935',
   github: 'https://github.com/mdnaim346',
   linkedin: 'https://www.linkedin.com/in/naim-reza66/',
+  cv: '/Naim_Reza_CV.pdf',
 };
 
 const stats = [
-  { label: 'ERP modules shipped', value: '24+' },
-  { label: 'Workflow time saved', value: '42%' },
-  { label: 'Core stack depth', value: '7 yrs' },
-  { label: 'Business domains', value: '9' },
+  { label: 'Professional Odoo experience', value: '1+ yr' },
+  { label: 'Projects on GitHub', value: '15' },
+  { label: 'Algorithm problems solved', value: '900+' },
+  { label: 'Odoo versions: 16, 17, 19', value: '3' },
 ];
 
 // OLD: replaced with the real projects from github.com/mdnaim346 and one standard cover per project (public/projects/*.svg)
@@ -102,19 +123,19 @@ const fallbackProjects = [
     id: "akboria-erp",
     title: "Akboria ERP",
     category: "ERP",
-    desc: "Odoo 19 ERP for a multi-company food manufacturing and distribution group (bread, biscuit, sweets, flour): batch planning with capacity check, two-stage production with lot traceability, quality control, packaging bill of materials, material requisition, yield and cost variance, and REST APIs for the sales and delivery mobile apps.",
+    desc: "Production Odoo 19 ERP at Betopia Group, focused on sales and manufacturing: multi-step production through sequential stages and work centers, parallel manufacturing orders split and linked from one sales order, real-time stage tracking with planned vs. produced quantity and scrap, automated material reservation and consumption, and full traceability from customer order to finished product.",
     image: "/projects/akboria-erp.svg",
     featured: true,
     impact: "290+ commits and 25 merged pull requests since August 2026",
     stack: [
       "Odoo 19",
-      "Python",
+      "Python ORM",
       "OWL JS",
-      "PostgreSQL",
-      "REST API",
-      "Playwright"
+      "QWeb",
+      "XML Views",
+      "PostgreSQL"
     ],
-    role: "Manufacturing module, sales and delivery APIs, multi-company access rules, automated tests"
+    role: "Sales and manufacturing modules, multi-step production flows, production reports and dashboards for planners and managers"
   },
   {
     id: "smart-manufacturing-control",
@@ -137,16 +158,16 @@ const fallbackProjects = [
     id: "online-training-academy",
     title: "Online Training Academy",
     category: "ERP",
-    desc: "Complete Odoo training academy module with courses, trainers, public enrollment, approval workflows, attendance, certificates, portal pages, payments, Stripe Checkout, reports, dashboards, and email automation.",
+    desc: "Odoo 17 training management platform: courses, trainers, students, enrollment, attendance, payments with Stripe Checkout, certificates, website and student portal. Includes approval workflows, scheduled reminders, QWeb PDF receipts and certificates, an OWL KPI dashboard, and REST APIs with API key authentication.",
     image: "/projects/online-training-academy.svg",
     impact: "End-to-end academy workflow from enrollment to certificate",
     stack: [
-      "Odoo",
-      "Python",
-      "XML",
-      "Portal",
-      "Stripe",
-      "QWeb"
+      "Odoo 17",
+      "Python ORM",
+      "OWL JS",
+      "QWeb",
+      "REST API",
+      "Stripe"
     ],
     role: "Module architecture, backend models, website portal, payment flow, reports, and dashboard logic",
     repo: "https://github.com/mdnaim346/Online-Training-Academy"
@@ -155,15 +176,15 @@ const fallbackProjects = [
     id: "smart-inventory",
     title: "AI-Powered Smart Inventory",
     category: "Automation",
-    desc: "Odoo inventory add-on that flags low stock, creates restock purchase orders from the preferred vendor on a schedule, stores predicted demand, shortage and risk level per product, and shows it on an OWL dashboard.",
+    desc: "Odoo 17 inventory module that monitors stock, detects low stock early, creates restock purchase orders from the preferred vendor automatically, and shows predicted demand and risk on a real-time OWL dashboard.",
     image: "/projects/smart-inventory.svg",
     impact: "Restock purchase orders created automatically below threshold",
     stack: [
-      "Odoo",
-      "Python",
+      "Odoo 17",
+      "Python ORM",
       "OWL JS",
-      "Purchase",
-      "Cron"
+      "QWeb",
+      "PostgreSQL"
     ],
     role: "Stock rules, procurement automation, AI insight hook, dashboard",
     repo: "https://github.com/mdnaim346/Smart-Inventory-System"
@@ -371,14 +392,95 @@ const capabilities = [
   },
 ];
 
-const skills = [
-  { name: 'Odoo', level: 96 },
-  { name: 'Python', level: 94 },
-  { name: 'PostgreSQL', level: 88 },
-  { name: 'React', level: 84 },
-  { name: 'JavaScript', level: 86 },
-  { name: 'API integration', level: 90 },
+// OLD: percentage skill bars
+// const skills = [
+//   { name: 'Odoo', level: 96 },
+//   { name: 'Python', level: 94 },
+//   { name: 'PostgreSQL', level: 88 },
+//   { name: 'React', level: 84 },
+//   { name: 'JavaScript', level: 86 },
+//   { name: 'API integration', level: 90 },
+// ];
+
+const skillGroups = [
+  { title: 'Programming', items: ['Python', 'C++', 'JavaScript'] },
+  { title: 'ERP & Backend', items: ['Odoo 16 / 17 / 19', 'Python ORM', 'FastAPI', 'REST API', 'Webhooks'] },
+  { title: 'ERP Domains', items: ['Sales', 'Manufacturing (MRP)', 'Inventory', 'Purchase', 'Accounting integration'] },
+  { title: 'Frontend', items: ['OWL JS', 'QWeb', 'XML Views'] },
+  { title: 'Database', items: ['PostgreSQL', 'MySQL'] },
+  { title: 'Tools & Environment', items: ['Git', 'Linux', 'VS Code', 'Odoo Shell'] },
+  { title: 'AI-Assisted Development', items: ['GitHub Copilot', 'OpenAI Codex', 'Claude'] },
+  { title: 'Problem Solving', items: ['Codeforces', 'LeetCode', 'CodeChef', 'CSES'] },
 ];
+
+const exploring = [
+  'AI-driven ERP systems',
+  'SaaS architecture',
+  'Payment gateway integration',
+  'Docker-based deployment',
+  'AI-assisted software engineering',
+];
+
+const experience = [
+  {
+    role: 'Odoo Developer',
+    company: 'Betopia Group',
+    period: 'Aug 2026 – Present',
+    place: 'Dhaka, Bangladesh',
+    focus: 'Akboria ERP System · Sales & Manufacturing',
+    current: true,
+    points: [
+      'Develop and customize the Sales and Manufacturing modules, covering the flow from quotation and sales order to production and delivery.',
+      'Implement business workflows for sales orders, bills of materials, manufacturing orders, work orders, and material consumption.',
+      'Integrate sales and manufacturing with inventory, purchase, and accounting so data stays consistent across the ERP.',
+      'Build reports, views, and automation rules with the Odoo ORM, QWeb, XML views, and OWL JS to cut manual work.',
+      'Turn business requirements into production-ready Odoo solutions and keep production instances reliable.',
+    ],
+    stack: ['Odoo 19', 'Python', 'OWL JS', 'QWeb', 'PostgreSQL'],
+  },
+  {
+    role: 'Odoo Developer',
+    company: 'IT Scholar',
+    period: 'Sep 2025 – Aug 2026',
+    place: 'Rajshahi, Bangladesh',
+    focus: 'ERP modules on Odoo 17',
+    points: [
+      'Designed, developed, and maintained scalable ERP modules with Odoo 17, Python, and the Odoo ORM.',
+      'Customized complex business workflows and automated enterprise processes to reduce manual operations.',
+      'Built interactive frontend components with OWL JS, QWeb, and XML views.',
+      'Optimized PostgreSQL queries and backend logic for performance and scalability.',
+      'Owned the module lifecycle end to end: requirements, design, development, testing, and deployment.',
+    ],
+    stack: ['Odoo 17', 'Python', 'OWL JS', 'QWeb', 'PostgreSQL'],
+  },
+];
+
+const education = [
+  {
+    degree: 'B.Sc. in Computer Science and Engineering',
+    school: 'Pabna University of Science and Technology',
+    period: 'Aug 2025',
+    result: 'CGPA 3.62 / 4.00',
+  },
+];
+
+const problemSolving = [
+  { site: 'Codeforces', solved: '450+', rating: '1083' },
+  { site: 'CodeChef', solved: '150+', rating: '1480' },
+  { site: 'LeetCode', solved: '220+', rating: '1489' },
+  { site: 'UVA, HackerRank, LightOJ, CSES', solved: '300+', rating: null },
+];
+
+const honours = [
+  { title: 'Champion', event: 'Intra-University Programming Contest', year: '2022' },
+  { title: 'Champion', event: 'Solver Green Programming Contest 2.0', year: '2024' },
+  { title: '1st Runner-Up', event: 'Solver Green Programming Contest 1.0', year: '2023' },
+  { title: '2nd Runner-Up', event: 'IEEE Day Programming Contest', year: '2024' },
+  { title: '6th Position', event: 'Rajshahi Math Olympiad', year: '2023' },
+  { title: 'Participant', event: 'NCPC JU-2023 (Rank 148)', year: '2023' },
+];
+
+const leadership = ['Treasurer, PUST Programming Club', 'Active Member, CSE Programming Club, PUST'];
 
 const timeline = [
   {
@@ -459,7 +561,7 @@ function App() {
   // OLD: one case study panel was always open below the project list
   // const [selectedProjectId, setSelectedProjectId] = useState(fallbackProjects[0].id);
   const [openProjectId, setOpenProjectId] = useState(null);
-  const [sourceLabel, setSourceLabel] = useState('Curated portfolio');
+  // OLD: const [sourceLabel, setSourceLabel] = useState('Curated portfolio');
   // OLD: panel scroll target, replaced by the case study dialog
   // const projectDetailsRef = useRef(null);
   const closeButtonRef = useRef(null);
@@ -492,10 +594,10 @@ function App() {
         const normalizedProjects = data.map(normalizeProject);
         setProjects(normalizedProjects);
         // OLD: setSelectedProjectId(normalizedProjects[0].id);
-        setSourceLabel('Live project API');
+        // OLD: setSourceLabel('Live project API');
       })
       .catch(() => {
-        setSourceLabel('Curated portfolio');
+        // OLD: setSourceLabel('Curated portfolio');
       });
 
     return () => controller.abort();
@@ -644,9 +746,11 @@ function App() {
           <span>NR</span>
         </a>
         <nav className="site-nav" aria-label="Portfolio sections">
+          {/* OLD: Work, Capabilities, Process, Contact */}
+          <a href="#experience">Experience</a>
           <a href="#work">Work</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#process">Process</a>
+          <a href="#skills">Skills</a>
+          <a href="#education">Education</a>
           <a href="#contact">Contact</a>
         </nav>
         <a className="header-action" href="#contact">
@@ -662,7 +766,8 @@ function App() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
           >
-            <p className="eyebrow">Odoo ERP, automation, React dashboards</p>
+            {/* OLD: <p className="eyebrow">Odoo ERP, automation, React dashboards</p> */}
+            <p className="eyebrow">Odoo ERP · Python backend · API integration</p>
             <div className="hero-title-area">
               <h1 id="hero-title">{profile.name}</h1>
               <motion.div
@@ -700,6 +805,9 @@ function App() {
               <a className="primary-action" href="#work">
                 View work
               </a>
+              <a className="secondary-action" href={profile.cv} target="_blank" rel="noreferrer">
+                Download CV
+              </a>
               <a className="secondary-action" href={mailtoHref}>
                 Email Naim
               </a>
@@ -726,16 +834,17 @@ function App() {
               <img src="/profile.png" alt="Naim Reza" />
             </div>
             <div className="profile-details">
-              <span className="availability">Available for selected builds</span>
-              <h2>ERP systems with product-grade UX.</h2>
+              {/* OLD: "Available for selected builds" panel text and source label strip */}
+              <span className="availability">Odoo Developer at Betopia Group</span>
+              <h2>Sales and manufacturing ERP, built for production.</h2>
               <p>
-                Based in {profile.location}, focused on dependable Odoo modules,
-                business automation, and dashboards that leaders can actually use.
+                Based in {profile.location}. B.Sc. in Computer Science and Engineering from PUST, with a strong
+                algorithmic foundation and 900+ solved problems.
               </p>
             </div>
             <div className="system-strip">
-              <span>{sourceLabel}</span>
-              <span>Performance-first React build</span>
+              <span>Odoo 16 / 17 / 19</span>
+              <span>Python · OWL JS · PostgreSQL</span>
             </div>
           </motion.aside>
         </section>
@@ -860,6 +969,47 @@ function App() {
           </div>
         </section>
         */}
+        <section className="section-band" id="experience" aria-labelledby="experience-title">
+          <div className="section-heading">
+            <p className="eyebrow">Professional experience</p>
+            <h2 id="experience-title">Building production ERP for real operations.</h2>
+          </div>
+          <ol className="xp-list">
+            {experience.map((job) => (
+              <li className={job.current ? 'xp-item is-current' : 'xp-item'} key={`${job.company}-${job.period}`}>
+                <div className="xp-rail" aria-hidden="true">
+                  <span className="xp-dot" />
+                </div>
+                <article className="xp-card" onMouseMove={trackSpotlight}>
+                  <header className="xp-head">
+                    <div>
+                      <h3>
+                        {job.role} <span>@ {job.company}</span>
+                      </h3>
+                      <p className="xp-focus">{job.focus}</p>
+                    </div>
+                    <div className="xp-when">
+                      {job.current && <span className="pf-badge">Current</span>}
+                      <strong>{job.period}</strong>
+                      <span>{job.place}</span>
+                    </div>
+                  </header>
+                  <ul className="xp-points">
+                    {job.points.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <ul className="pf-tags" aria-label="Tech stack">
+                    {job.stack.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </article>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         <section className="section-band work-section" id="work" aria-labelledby="work-title">
           <div className="section-heading pf-head">
             <div>
@@ -1103,6 +1253,7 @@ function App() {
           )}
         </AnimatePresence>
 
+        {/* OLD: percentage skill bars
         <section className="section-band skill-section" aria-labelledby="skills-title">
           <div className="section-heading">
             <p className="eyebrow">Engineering depth</p>
@@ -1120,6 +1271,98 @@ function App() {
                 </progress>
               </div>
             ))}
+          </div>
+        </section>
+        */}
+        <section className="section-band skill-section" id="skills" aria-labelledby="skills-title">
+          <div className="section-heading">
+            <p className="eyebrow">Technical skills</p>
+            <h2 id="skills-title">A practical stack for serious business systems.</h2>
+          </div>
+          <div className="sk-grid">
+            {skillGroups.map((group) => (
+              <article className="sk-card" key={group.title} onMouseMove={trackSpotlight}>
+                <h3>{group.title}</h3>
+                <ul className="pf-tags">
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+          <div className="sk-exploring">
+            <span>Currently exploring</span>
+            <ul>
+              {exploring.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="section-band" id="education" aria-labelledby="education-title">
+          <div className="section-heading">
+            <p className="eyebrow">Education & achievements</p>
+            <h2 id="education-title">Computer science roots, competitive programming habits.</h2>
+          </div>
+          <div className="ed-layout">
+            <div className="ed-col">
+              <article className="ed-card">
+                <h3>Education</h3>
+                <ul className="ed-list">
+                  {education.map((item) => (
+                    <li key={item.degree}>
+                      <div>
+                        <strong>{item.degree}</strong>
+                        <span>{item.school}</span>
+                      </div>
+                      <div className="ed-meta">
+                        <span>{item.period}</span>
+                        <em>{item.result}</em>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+              <article className="ed-card">
+                <h3>Leadership & activities</h3>
+                <ul className="ed-bullets">
+                  {leadership.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+            <div className="ed-col">
+              <article className="ed-card">
+                <div className="ed-card-head">
+                  <h3>Problem solving</h3>
+                  <span className="ed-total">900+ solved</span>
+                </div>
+                <div className="ps-grid">
+                  {problemSolving.map((item) => (
+                    <div className="ps-tile" key={item.site}>
+                      <strong>{item.solved}</strong>
+                      <span>{item.site}</span>
+                      {item.rating && <em>Rating {item.rating}</em>}
+                    </div>
+                  ))}
+                </div>
+              </article>
+              <article className="ed-card">
+                <h3>Honours & achievements</h3>
+                <ul className="hn-list">
+                  {honours.map((item) => (
+                    <li key={item.event}>
+                      <span className={item.title === 'Champion' ? 'hn-badge is-gold' : 'hn-badge'}>{item.title}</span>
+                      <span className="hn-event">{item.event}</span>
+                      <span className="hn-year">{item.year}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </div>
           </div>
         </section>
 
@@ -1157,6 +1400,10 @@ function App() {
               <a href={profile.linkedin}>LinkedIn</a>
               <a href={profile.github}>GitHub</a>
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              <a href={`tel:${profile.phone}`}>{profile.phone}</a>
+              <a href={profile.cv} target="_blank" rel="noreferrer">
+                CV (PDF)
+              </a>
             </div>
           </div>
 
@@ -1185,9 +1432,11 @@ function App() {
                 value={contact.scope}
                 onChange={(event) => setContact({ ...contact, scope: event.target.value })}
               >
+                {/* OLD: Odoo workflow automation, Custom ERP module, React dashboard, AI assisted business tool */}
                 <option>Odoo workflow automation</option>
+                <option>Sales or manufacturing ERP</option>
                 <option>Custom ERP module</option>
-                <option>React dashboard</option>
+                <option>REST API integration</option>
                 <option>AI assisted business tool</option>
               </select>
             </label>
