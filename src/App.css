@@ -2502,3 +2502,392 @@ body,
 :focus-visible {
   outline-color: rgba(45, 212, 191, 0.6);
 }
+
+/* ==========================================================
+   Card shape and presentation v2
+   Rounded cards with gradient borders, cursor spotlight,
+   metric block, and icon actions. Overrides earlier card rules.
+   ========================================================== */
+.pf-card,
+.pf-featured,
+.stat-tile,
+.capability-card,
+.timeline-item,
+.profile-panel,
+.contact-form {
+  border-radius: 20px;
+}
+
+/* Shared spotlight that follows the cursor */
+.pf-card,
+.pf-featured,
+.capability-card,
+.timeline-item {
+  position: relative;
+  isolation: isolate;
+}
+
+.pf-card::after,
+.pf-featured::after,
+.capability-card::after,
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--accent, #2dd4bf) 16%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 260ms ease;
+  pointer-events: none;
+}
+
+.pf-card:hover::after,
+.pf-featured:hover::after,
+.capability-card:hover::after,
+.timeline-item:hover::after {
+  opacity: 1;
+}
+
+/* Project card */
+.pf-card {
+  gap: 16px;
+  border: 1px solid transparent;
+  padding: 22px;
+  background:
+    linear-gradient(180deg, rgba(22, 32, 53, 0.92), rgba(12, 19, 34, 0.92)) padding-box,
+    linear-gradient(
+        155deg,
+        color-mix(in srgb, var(--accent) 55%, transparent),
+        rgba(148, 163, 184, 0.14) 38%,
+        rgba(148, 163, 184, 0.06) 100%
+      )
+      border-box;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.32);
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease;
+}
+
+.pf-card::before {
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 120px;
+  border-radius: 20px 20px 0 0;
+  background: radial-gradient(
+    120% 100% at 0% 0%,
+    color-mix(in srgb, var(--accent) 16%, transparent),
+    transparent 70%
+  );
+  opacity: 1;
+  pointer-events: none;
+}
+
+.pf-card:hover {
+  transform: translateY(-6px);
+  border-color: transparent;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.45),
+    0 0 46px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.pf-card > * {
+  position: relative;
+}
+
+.pf-index {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  color: rgba(148, 163, 184, 0.35);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.pf-card-head {
+  grid-template-columns: 116px minmax(0, 1fr);
+  gap: 16px;
+  padding-right: 22px;
+}
+
+.pf-thumb-frame {
+  padding: 3px;
+  border-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 70%, transparent),
+    rgba(148, 163, 184, 0.12)
+  );
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+.pf-thumb {
+  width: 100%;
+  border-radius: 11px;
+  box-shadow: none;
+  outline: 0;
+}
+
+.pf-card h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 6px;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.pf-card .pf-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+}
+
+.pf-card .pf-cat::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.pf-card .pf-desc {
+  color: #9fb0c4;
+}
+
+.pf-metric {
+  display: grid;
+  gap: 4px;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--accent);
+}
+
+.pf-metric span {
+  color: #64748b;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pf-metric strong {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.pf-card .pf-tags li {
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.pf-card .pf-actions {
+  padding-top: 16px;
+}
+
+.pf-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  padding: 0 16px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: #f1f5f9;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 200ms ease, border-color 200ms ease;
+}
+
+.pf-cta:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.pf-arrow {
+  display: inline-block;
+  transition: transform 200ms ease;
+}
+
+.pf-card:hover .pf-arrow,
+.pf-cta:hover .pf-arrow {
+  transform: translateX(4px);
+}
+
+.pf-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  transition: color 200ms ease, border-color 200ms ease, background 200ms ease, transform 200ms ease;
+}
+
+.pf-icon-btn:hover {
+  border-color: rgba(226, 232, 240, 0.5);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.pf-private-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px dashed rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  padding: 6px 11px;
+  color: #7c8ca1;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.pf-cta:focus-visible,
+.pf-icon-btn:focus-visible {
+  outline: 3px solid rgba(45, 212, 191, 0.55);
+  outline-offset: 2px;
+}
+
+/* Featured card: gradient border too */
+.pf-featured {
+  --accent: #2dd4bf;
+  border: 1px solid transparent;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 10% 0%, rgba(45, 212, 191, 0.2), transparent 46%) padding-box,
+    radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.18), transparent 44%) padding-box,
+    linear-gradient(135deg, #0f1b2e, #0e2a30) padding-box,
+    linear-gradient(135deg, rgba(45, 212, 191, 0.6), rgba(129, 140, 248, 0.35) 50%, rgba(45, 212, 191, 0.15)) border-box;
+}
+
+.pf-featured-img {
+  border-radius: 16px;
+}
+
+/* Other cards: soft gradient border + accent glow */
+.stat-tile,
+.capability-card,
+.timeline-item {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(22, 32, 53, 0.88), rgba(12, 19, 34, 0.88)) padding-box,
+    linear-gradient(160deg, rgba(148, 163, 184, 0.28), rgba(148, 163, 184, 0.06) 60%) border-box;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 240ms ease;
+}
+
+.capability-card,
+.timeline-item {
+  --accent: #2dd4bf;
+  overflow: hidden;
+}
+
+.capability-card:nth-child(2),
+.timeline-item:nth-child(2) { --accent: #60a5fa; }
+.capability-card:nth-child(3),
+.timeline-item:nth-child(3) { --accent: #fbbf24; }
+.capability-card:nth-child(4) { --accent: #34d399; }
+
+.capability-card {
+  border-top: 1px solid transparent;
+  background:
+    radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 60%) padding-box,
+    linear-gradient(180deg, rgba(22, 32, 53, 0.88), rgba(12, 19, 34, 0.88)) padding-box,
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 60%, transparent), rgba(148, 163, 184, 0.08) 55%) border-box;
+}
+
+.capability-card h3,
+.timeline-item h3 {
+  color: #f1f5f9;
+}
+
+.capability-card h3::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--accent);
+}
+
+.timeline-item span {
+  color: var(--accent);
+}
+
+.capability-card:hover,
+.timeline-item:hover,
+.stat-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.42);
+}
+
+.stat-tile {
+  border-radius: 18px;
+}
+
+.stat-tile strong {
+  background: linear-gradient(135deg, #f8fafc, #5eead4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.profile-panel,
+.contact-form {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(160deg, rgba(45, 212, 191, 0.1), transparent 50%) padding-box,
+    linear-gradient(180deg, rgba(22, 32, 53, 0.9), rgba(12, 19, 34, 0.9)) padding-box,
+    linear-gradient(160deg, rgba(45, 212, 191, 0.45), rgba(148, 163, 184, 0.08) 55%) border-box;
+}
+
+.system-strip {
+  border-radius: 0 0 20px 20px;
+}
+
+.contact-form input,
+.contact-form select {
+  border-radius: 12px;
+}
+
+.contact-form .primary-action,
+.contact-form button {
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-card:hover,
+  .capability-card:hover,
+  .timeline-item:hover,
+  .stat-tile:hover {
+    transform: none;
+  }
+}
+
+.pf-card h3 {
+  -webkit-line-clamp: 3;
+}
+
+.pf-featured .pf-tags li {
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+
+.pf-featured .pf-btn {
+  border-radius: 999px;
+  padding: 0 22px;
+}

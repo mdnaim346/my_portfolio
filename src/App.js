@@ -424,6 +424,35 @@ function normalizeProject(project, index) {
 //   );
 // }
 
+function trackSpotlight(event) {
+  const card = event.currentTarget;
+  const rect = card.getBoundingClientRect();
+  card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+  card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+}
+
+function GitHubIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+      />
+    </svg>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z"
+      />
+    </svg>
+  );
+}
+
 function App() {
   const [projects, setProjects] = useState(fallbackProjects);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -720,6 +749,7 @@ function App() {
             {capabilities.map((capability) => (
               <motion.article
                 className="capability-card"
+                onMouseMove={trackSpotlight}
                 key={capability.title}
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
@@ -858,7 +888,11 @@ function App() {
           </div>
 
           {featuredProject && (
-            <article className="pf-featured" aria-labelledby={`pf-title-${featuredProject.id}`}>
+            <article
+              className="pf-featured"
+              aria-labelledby={`pf-title-${featuredProject.id}`}
+              onMouseMove={trackSpotlight}
+            >
               <img className="pf-featured-img" src={featuredProject.image} alt="" width="1600" height="900" />
               <div className="pf-featured-body">
                 <div className="pf-meta">
@@ -895,6 +929,7 @@ function App() {
             </article>
           )}
 
+          {/* OLD: first version of the compact project cards
           <div className="pf-grid">
             {gridProjects.map((project) => (
               <article className="pf-card" key={project.id} aria-labelledby={`pf-title-${project.id}`}>
@@ -927,6 +962,70 @@ function App() {
                     </a>
                   ) : (
                     <span className="pf-private">Private repository</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+          */}
+          <div className="pf-grid">
+            {gridProjects.map((project) => (
+              <article
+                className="pf-card"
+                key={project.id}
+                aria-labelledby={`pf-title-${project.id}`}
+                onMouseMove={trackSpotlight}
+              >
+                <span className="pf-index" aria-hidden="true">
+                  {String(filteredProjects.indexOf(project) + 1).padStart(2, '0')}
+                </span>
+                <div className="pf-card-head">
+                  <div className="pf-thumb-frame">
+                    <img className="pf-thumb" src={project.image} alt="" loading="lazy" width="1600" height="900" />
+                  </div>
+                  <div>
+                    <span className={`pf-cat pf-cat-${project.category.toLowerCase()}`}>{project.category}</span>
+                    <h3 id={`pf-title-${project.id}`}>{project.title}</h3>
+                  </div>
+                </div>
+                <p className="pf-desc">{project.desc}</p>
+                <div className="pf-metric">
+                  <span>Impact</span>
+                  <strong>{project.impact}</strong>
+                </div>
+                <ul className="pf-tags" aria-label="Tech stack">
+                  {project.stack.slice(0, 4).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                  {project.stack.length > 4 && <li>+{project.stack.length - 4}</li>}
+                </ul>
+                <div className="pf-actions">
+                  <button
+                    className="pf-cta"
+                    type="button"
+                    onClick={(event) => openCaseStudy(project.id, event.currentTarget)}
+                  >
+                    Case study
+                    <span className="pf-arrow" aria-hidden="true">
+                      &#8594;
+                    </span>
+                  </button>
+                  {project.repo ? (
+                    <a
+                      className="pf-icon-btn"
+                      href={project.repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.title} on GitHub`}
+                      title="View on GitHub"
+                    >
+                      <GitHubIcon />
+                    </a>
+                  ) : (
+                    <span className="pf-private-chip" title="Client code, not public">
+                      <LockIcon />
+                      Private
+                    </span>
                   )}
                 </div>
               </article>
@@ -1037,7 +1136,7 @@ function App() {
           </div>
           <div className="timeline">
             {timeline.map((item) => (
-              <article className="timeline-item" key={item.period}>
+              <article className="timeline-item" key={item.period} onMouseMove={trackSpotlight}>
                 <span>{item.period}</span>
                 <h3>{item.title}</h3>
                 <p>{item.detail}</p>
