@@ -1099,9 +1099,25 @@ function App() {
         </section>
       </main>
 
+      {/* OLD: footer without copyright
       <footer className="site-footer">
         <span>Designed and built for {profile.name}</span>
         <a href="#top">Back to top</a>
+      </footer>
+      */}
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <span className="footer-copy">
+            &copy; {new Date().getFullYear()} {profile.name}. All rights reserved.
+          </span>
+          <span className="footer-note">{profile.role} &middot; {profile.location}</span>
+        </div>
+        <nav className="footer-links" aria-label="Footer">
+          <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+          <a className="footer-top" href="#top">Back to top &#8593;</a>
+        </nav>
       </footer>
     </div>
   );

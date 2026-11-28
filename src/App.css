@@ -2004,3 +2004,56 @@ select {
     transform: none;
   }
 }
+
+/* Footer with copyright */
+.site-footer {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: grid;
+  gap: 4px;
+}
+
+.footer-copy {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.footer-note {
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-footer .footer-links a {
+  min-height: 34px;
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.site-footer .footer-links a:hover {
+  background: #eaf4f1;
+  color: var(--teal);
+}
+
+.site-footer .footer-links .footer-top {
+  border: 1px solid rgba(16, 24, 32, 0.14);
+  color: var(--ink);
+}
+
+@media (max-width: 560px) {
+  .footer-links {
+    margin-left: -12px;
+  }
+}
