@@ -3227,9 +3227,32 @@ body,
   font-size: 0.9rem;
 }
 
+.ed-list li + li {
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  padding-top: 14px;
+}
+
+.ed-list li > div:first-child span.ed-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: rgba(251, 191, 36, 0.12);
+  color: #fcd34d;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ed-list li > div:first-child span.ed-award::before {
+  content: '\2605';
+}
+
 .ed-meta {
   display: grid;
   justify-items: end;
+  align-content: start;
   gap: 4px;
   text-align: right;
 }

@@ -455,12 +455,45 @@ const experience = [
   },
 ];
 
+// OLD: education listed only the B.Sc.; school exams and scholarships were added
+// const education = [
+//   {
+//     degree: 'B.Sc. in Computer Science and Engineering',
+//     school: 'Pabna University of Science and Technology',
+//     period: 'Aug 2025',
+//     result: 'CGPA 3.62 / 4.00',
+//   },
+// ];
 const education = [
   {
     degree: 'B.Sc. in Computer Science and Engineering',
     school: 'Pabna University of Science and Technology',
     period: 'Aug 2025',
     result: 'CGPA 3.62 / 4.00',
+  },
+  {
+    degree: 'Higher Secondary Certificate (HSC)',
+    school: 'Nachole Govt. College',
+    period: '2019',
+    result: 'GPA 5.00',
+    award: 'Dutch-Bangla Bank Scholarship',
+  },
+  {
+    degree: 'Secondary School Certificate (SSC)',
+    school: 'Nachole Upazilla School',
+    period: '2017',
+    result: 'GPA 5.00',
+    award: 'Dutch-Bangla Bank Scholarship',
+  },
+  {
+    degree: 'Junior School Certificate (JSC)',
+    result: 'GPA 5.00',
+    award: 'Talent Pool Scholarship',
+  },
+  {
+    degree: 'Primary School Certificate (PSC)',
+    result: 'GPA 5.00',
+    award: 'Talent Pool Scholarship',
   },
 ];
 
@@ -1315,10 +1348,11 @@ function App() {
                     <li key={item.degree}>
                       <div>
                         <strong>{item.degree}</strong>
-                        <span>{item.school}</span>
+                        {item.school && <span>{item.school}</span>}
+                        {item.award && <span className="ed-award">{item.award}</span>}
                       </div>
                       <div className="ed-meta">
-                        <span>{item.period}</span>
+                        {item.period && <span>{item.period}</span>}
                         <em>{item.result}</em>
                       </div>
                     </li>
