@@ -380,7 +380,9 @@ const capabilities = [
   },
   {
     title: 'Full stack delivery',
-    detail: 'React interfaces, Express APIs, PostgreSQL design, integrations, and deployment-ready implementation.',
+    // OLD: Express is not in the CV stack; replaced with FastAPI and Odoo REST APIs
+    // detail: 'React interfaces, Express APIs, PostgreSQL design, integrations, and deployment-ready implementation.',
+    detail: 'OWL JS and React interfaces, FastAPI and Odoo REST APIs, PostgreSQL design, integrations, and deployment-ready implementation.',
   },
   {
     title: 'Business automation',
