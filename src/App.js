@@ -590,6 +590,182 @@ function LockIcon() {
   );
 }
 
+function NetworkBackground() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    let ctx = null;
+    try {
+      ctx = canvas.getContext('2d');
+    } catch (error) {
+      ctx = null;
+    }
+    if (!ctx) return undefined;
+    const reduceMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+    const colors = ['45, 212, 191', '96, 165, 250', '129, 140, 248'];
+    const pointer = { x: -9999, y: -9999 };
+    let width = 0;
+    let height = 0;
+    let nodes = [];
+    let packets = [];
+    let frame = 0;
+    let lastPacket = 0;
+
+    const linkDistance = () => Math.min(170, Math.max(110, width / 9));
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round(Math.min(90, Math.max(28, (width * height) / 16000)));
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: (Math.random() - 0.5) * 0.28,
+        r: 1.2 + Math.random() * 1.6,
+        color: colors[i % colors.length],
+        phase: Math.random() * Math.PI * 2,
+      }));
+      packets = [];
+    };
+
+    const neighbours = (node) => {
+      const max = linkDistance();
+      return nodes.filter((other) => other !== node && Math.hypot(other.x - node.x, other.y - node.y) < max);
+    };
+
+    const spawnPacket = (time) => {
+      if (packets.length > 6 || time - lastPacket < 420) return;
+      const from = nodes[Math.floor(Math.random() * nodes.length)];
+      const options = neighbours(from);
+      if (!options.length) return;
+      lastPacket = time;
+      packets.push({ from, to: options[Math.floor(Math.random() * options.length)], t: 0, hops: 3 + Math.floor(Math.random() * 4) });
+    };
+
+    const draw = (time = 0) => {
+      ctx.clearRect(0, 0, width, height);
+      const max = linkDistance();
+
+      if (!reduceMotion) {
+        nodes.forEach((node) => {
+          node.x += node.vx;
+          node.y += node.vy;
+          if (node.x < -20) node.x = width + 20;
+          if (node.x > width + 20) node.x = -20;
+          if (node.y < -20) node.y = height + 20;
+          if (node.y > height + 20) node.y = -20;
+        });
+      }
+
+      for (let i = 0; i < nodes.length; i += 1) {
+        for (let j = i + 1; j < nodes.length; j += 1) {
+          const a = nodes[i];
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < max) {
+            ctx.strokeStyle = `rgba(${a.color}, ${0.24 * (1 - dist / max)})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+        const node = nodes[i];
+        const pdist = Math.hypot(node.x - pointer.x, node.y - pointer.y);
+        if (pdist < max * 1.3) {
+          ctx.strokeStyle = `rgba(45, 212, 191, ${0.35 * (1 - pdist / (max * 1.3))})`;
+          ctx.beginPath();
+          ctx.moveTo(node.x, node.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.stroke();
+        }
+      }
+
+      nodes.forEach((node) => {
+        const glow = 0.55 + 0.35 * Math.sin(time / 900 + node.phase);
+        ctx.fillStyle = `rgba(${node.color}, ${glow})`;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (!reduceMotion) {
+        spawnPacket(time);
+        packets = packets.filter((packet) => {
+          packet.t += 0.018;
+          if (packet.t >= 1) {
+            packet.hops -= 1;
+            const next = neighbours(packet.to).filter((n) => n !== packet.from);
+            if (!packet.hops || !next.length) return false;
+            packet.from = packet.to;
+            packet.to = next[Math.floor(Math.random() * next.length)];
+            packet.t = 0;
+          }
+          const x = packet.from.x + (packet.to.x - packet.from.x) * packet.t;
+          const y = packet.from.y + (packet.to.y - packet.from.y) * packet.t;
+          ctx.strokeStyle = 'rgba(94, 234, 212, 0.55)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(packet.from.x, packet.from.y);
+          ctx.lineTo(x, y);
+          ctx.stroke();
+          const halo = ctx.createRadialGradient(x, y, 0, x, y, 9);
+          halo.addColorStop(0, 'rgba(204, 251, 241, 0.95)');
+          halo.addColorStop(1, 'rgba(45, 212, 191, 0)');
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(x, y, 9, 0, Math.PI * 2);
+          ctx.fill();
+          return true;
+        });
+        frame = requestAnimationFrame(draw);
+      }
+    };
+
+    const onMove = (event) => {
+      pointer.x = event.clientX;
+      pointer.y = event.clientY;
+    };
+    const onLeave = () => {
+      pointer.x = -9999;
+      pointer.y = -9999;
+    };
+    const onVisibility = () => {
+      cancelAnimationFrame(frame);
+      if (!document.hidden && !reduceMotion) frame = requestAnimationFrame(draw);
+    };
+    const onResize = () => {
+      resize();
+      if (reduceMotion) draw();
+    };
+
+    resize();
+    draw();
+    window.addEventListener('resize', onResize);
+    window.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerleave', onLeave);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, []);
+
+  return <canvas className="network-bg" ref={canvasRef} aria-hidden="true" />;
+}
+
 function App() {
   const [projects, setProjects] = useState(fallbackProjects);
   const [activeCategory, setActiveCategory] = useState('All');
@@ -725,57 +901,61 @@ function App() {
     `Hi Naim,\n\nI would like to discuss: ${contact.scope}\n\nName: ${contact.name}\nEmail: ${contact.email}`
   );
   const mailtoHref = `mailto:${profile.email}?subject=${mailSubject}&body=${mailBody}`;
-  const motionBullets = useMemo(() => {
-    const colors = ['#0f766e', '#2563eb', '#64748b', '#b7791f'];
-    const edgePoint = (edge) => {
-      if (edge === 'left') {
-        return { x: -8, y: 8 + Math.random() * 84 };
-      }
-      if (edge === 'right') {
-        return { x: 108, y: 8 + Math.random() * 84 };
-      }
-      if (edge === 'top') {
-        return { x: 8 + Math.random() * 84, y: -8 };
-      }
-      return { x: 8 + Math.random() * 84, y: 108 };
-    };
-
-    return Array.from({ length: 18 }, (_, index) => {
-      const edges = ['left', 'right', 'top', 'bottom'];
-      const startEdge = edges[index % edges.length];
-      const endEdge = edges[(index + 1 + Math.floor(Math.random() * 3)) % edges.length];
-      const start = edgePoint(startEdge);
-      const end = edgePoint(endEdge);
-      const mid = {
-        x: (start.x + end.x) / 2 + (Math.random() * 42 - 21),
-        y: (start.y + end.y) / 2 + (Math.random() * 42 - 21),
-      };
-
-      return {
-        id: `motion-bullet-${index + 1}`,
-        style: {
-          '--from-x': `${start.x}vw`,
-          '--from-y': `${start.y}vh`,
-          '--mid-x': `${mid.x}vw`,
-          '--mid-y': `${mid.y}vh`,
-          '--to-x': `${end.x}vw`,
-          '--to-y': `${end.y}vh`,
-          '--duration': `${7 + Math.random() * 9}s`,
-          '--delay': `${Math.random() * -12}s`,
-          '--size': `${7 + Math.random() * 5}px`,
-          '--bullet-color': colors[index % colors.length],
-        },
-      };
-    });
-  }, []);
+  // OLD: random floating dots in the background, replaced by NetworkBackground
+  // const motionBullets = useMemo(() => {
+  //   const colors = ['#0f766e', '#2563eb', '#64748b', '#b7791f'];
+  //   const edgePoint = (edge) => {
+  //     if (edge === 'left') {
+  //       return { x: -8, y: 8 + Math.random() * 84 };
+  //     }
+  //     if (edge === 'right') {
+  //       return { x: 108, y: 8 + Math.random() * 84 };
+  //     }
+  //     if (edge === 'top') {
+  //       return { x: 8 + Math.random() * 84, y: -8 };
+  //     }
+  //     return { x: 8 + Math.random() * 84, y: 108 };
+  //   };
+  //
+  //   return Array.from({ length: 18 }, (_, index) => {
+  //     const edges = ['left', 'right', 'top', 'bottom'];
+  //     const startEdge = edges[index % edges.length];
+  //     const endEdge = edges[(index + 1 + Math.floor(Math.random() * 3)) % edges.length];
+  //     const start = edgePoint(startEdge);
+  //     const end = edgePoint(endEdge);
+  //     const mid = {
+  //       x: (start.x + end.x) / 2 + (Math.random() * 42 - 21),
+  //       y: (start.y + end.y) / 2 + (Math.random() * 42 - 21),
+  //     };
+  //
+  //     return {
+  //       id: `motion-bullet-${index + 1}`,
+  //       style: {
+  //         '--from-x': `${start.x}vw`,
+  //         '--from-y': `${start.y}vh`,
+  //         '--mid-x': `${mid.x}vw`,
+  //         '--mid-y': `${mid.y}vh`,
+  //         '--to-x': `${end.x}vw`,
+  //         '--to-y': `${end.y}vh`,
+  //         '--duration': `${7 + Math.random() * 9}s`,
+  //         '--delay': `${Math.random() * -12}s`,
+  //         '--size': `${7 + Math.random() * 5}px`,
+  //         '--bullet-color': colors[index % colors.length],
+  //       },
+  //     };
+  //   });
+  // }, []);
 
   return (
     <div className="portfolio-shell" id="top">
+      {/* OLD: random floating dots in the background
       <div className="motion-bullets" aria-hidden="true">
         {motionBullets.map((bullet) => (
           <span className="motion-bullet" key={bullet.id} style={bullet.style} />
         ))}
       </div>
+      */}
+      <NetworkBackground />
       <header className="site-header">
         <a className="brand-mark" href="#top" aria-label="Naim Reza portfolio home">
           <span>NR</span>
